@@ -2,7 +2,7 @@
 
 > **Status: 0.1 on npm** (`npm install @strutvane/workflows`). Design: hub [RFC-0041](https://github.com/vishwajit-vm/strutvane/blob/main/docs/rfcs/0041-workflows.md).
 
-**State machines, durable workflows and approvals** for [Strutvane](https://github.com/vishwajit-vm/strutvane) apps, in the spirit of spatie/laravel-model-states, Laravel Workflow and Temporal-style durable execution: typed transitions on a model column authorized by your policies with a history table; step-based runs that survive crashes and record each step's result once; approvals with deadlines and one escalation.
+**State machines, durable workflows and approvals** for [Strutvane](https://github.com/vishwajit-vm/strutvane) apps: typed transitions on a model column authorized by your policies with a history table; step-based runs that survive crashes and record each step's result once; approvals with deadlines and one escalation.
 
 | | |
 |---|---|
