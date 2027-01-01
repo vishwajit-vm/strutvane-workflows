@@ -8,6 +8,7 @@
  */
 type Command = {
   name: string
+  readonly supportsDryRun?: boolean
   run(ctx: unknown): Promise<{ data?: unknown; exitCode?: number }>
 }
 
@@ -245,10 +246,20 @@ describe('workflows:prune command', () => {
       { days: '9', tenant: TENANT_A },
     ]) {
       const { out: o } = out()
-      expect((await command?.run({ args: {}, flags, out: o }))?.exitCode).toBe(2)
+      expect(
+        (await command?.run({ args: {}, flags, globals: { dryRun: false }, out: o }))?.exitCode,
+      ).toBe(2)
     }
     const { lines, out: o } = out()
-    const result = await command?.run({ args: {}, flags: { days: '30', 'dry-run': true }, out: o })
+    // --dry-run is the CLI's global flag: it reaches the command as globals.dryRun, and the CLI
+    // passes it only to commands that declare it (framework 0.6.2+).
+    expect(command?.supportsDryRun).toBe(true)
+    const result = await command?.run({
+      args: {},
+      flags: { days: '30' },
+      globals: { dryRun: true },
+      out: o,
+    })
     expect(result?.data).toMatchObject({ runs: 0, dryRun: true })
     expect(lines.join('\n')).toContain('Would clear 0 run(s)')
   })
@@ -266,10 +277,17 @@ describe('workflows:prune command', () => {
     const command = t.app.commands.find((c) => c.name === 'workflows:prune') as Command | undefined
     for (const flags of [{ days: '1' }, { days: '1', tenant: 'NOT-A-UUID' }]) {
       const { out: o } = out()
-      expect((await command?.run({ args: {}, flags, out: o }))?.exitCode).toBe(2)
+      expect(
+        (await command?.run({ args: {}, flags, globals: { dryRun: false }, out: o }))?.exitCode,
+      ).toBe(2)
     }
     const { out: o } = out()
-    const result = await command?.run({ args: {}, flags: { days: '1', tenant: TENANT_A }, out: o })
+    const result = await command?.run({
+      args: {},
+      flags: { days: '1', tenant: TENANT_A },
+      globals: { dryRun: false },
+      out: o,
+    })
     expect(result?.data).toMatchObject({ runs: 1 })
     expect(await t.as(TENANT_A, (s) => s.run(ids[0] ?? ''))).toMatchObject({ input: null })
     expect(await t.as(TENANT_B, (s) => s.run(ids[1] ?? ''))).toMatchObject({

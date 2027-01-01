@@ -8,7 +8,7 @@ Project memory for Claude Code in this repository. Keep it short, accurate and c
 
 ## What this repo is
 
-State machines, durable workflows and approvals for Strutvane apps: typed transitions on a model column authorized by the app's policies with a history table; step-based runs (`step`, `sleep`, `waitForApproval`, `waitForEvent`) advanced by one framework queue job, resumable after crashes, each step's result recorded once; approvals assigned to users or roles with deadlines and one escalation. An **add-on**: depends only on `@strutvane/framework` (peer + dev, `^0.5.0`; dev pinned to 0.5.8) through its public subpaths, never on another add-on. Design: hub RFC-0041 (`docs/rfcs/0041-workflows.md`, draft hub#99).
+State machines, durable workflows and approvals for Strutvane apps: typed transitions on a model column authorized by the app's policies with a history table; step-based runs (`step`, `sleep`, `waitForApproval`, `waitForEvent`) advanced by one framework queue job, resumable after crashes, each step's result recorded once; approvals assigned to users or roles with deadlines and one escalation. An **add-on**: depends only on `@strutvane/framework` (peer + dev, `^0.5.0`; dev pinned to 0.8.0) through its public subpaths, never on another add-on. Design: hub RFC-0041 (`docs/rfcs/0041-workflows.md`, draft hub#99).
 
 ## Status
 

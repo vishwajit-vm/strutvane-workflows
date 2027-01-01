@@ -1,8 +1,8 @@
 /**
  * The model catalog (RFC-0041 §4.2, framework 0.6+ `ModelCatalogToken`): which class and which
- * policy a state machine's records are authorized under. The framework this repo builds against
- * (0.5.8) has no catalog, so this file adds framework 0.6's token to the root entry; the package
- * reads it through its seam (`src/model-catalog.ts`), and the test app binds a catalog.
+ * policy a state machine's records are authorized under. This file swaps the framework's token for
+ * one of its own (the framework's Application binds the real one), so the test app can bind a
+ * catalog of the test's own; the package reads it through its seam (`src/model-catalog.ts`).
  */
 import { describe, expect, it, vi } from 'vitest'
 
