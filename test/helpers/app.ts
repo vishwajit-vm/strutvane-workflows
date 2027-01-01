@@ -18,6 +18,7 @@ import {
   type AuthUser,
   DatabaseConnectionToken,
   defineConfig,
+  ModelCatalogToken,
   type Policy,
   PolicyRegistryToken,
   ServiceProvider,
@@ -143,6 +144,7 @@ export interface Row {
 export interface TestModel {
   readonly table: string
   readonly name: string
+  readonly options: object
   readonly prototype: object
   forceCreate(input: Readonly<Record<string, unknown>>): Promise<Row>
   find(key: unknown): Promise<Row | undefined>
@@ -398,6 +400,15 @@ export async function workflowsApp(options: WorkflowsAppOptions = {}): Promise<W
     WorkflowRun: runPolicy,
   }
   class TestProvider extends ServiceProvider {
+    override register(app: Application): void {
+      if (!app.container.has(ModelCatalogToken)) return
+      const catalog = app.make(ModelCatalogToken)
+      catalog.register(Invoice)
+      catalog.register(Contract)
+      catalog.register(Gadget)
+      catalog.register(Note)
+    }
+
     override boot(app: Application): void {
       // The auth package's job in a real app: the actor's tenant becomes the request's tenant.
       app.make(HooksToken).on(
