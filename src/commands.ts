@@ -76,6 +76,10 @@ export function pruneCommand(options: PruneCommandOptions): AnyCommand {
     description: 'Clear the personal data of finished workflow runs',
     details:
       'Sets input and results of runs finished more than --days ago to NULL, with the data of their events and their approvals’ comments, and deletes leftover timers. The rows stay (the audit trail); state-machine history is not touched. With teams, give --tenant.',
+    // --dry-run (count what would be cleared; change nothing) is the CLI's global flag. Declaring
+    // it here too shadowed the global, and framework 0.6.2+ refuses --dry-run for a command that
+    // doesn't say it supports it (dry_run_unsupported), so `--dry-run` never reached the command.
+    supportsDryRun: true,
     flags: {
       days: {
         type: 'string',
@@ -87,7 +91,6 @@ export function pruneCommand(options: PruneCommandOptions): AnyCommand {
         valueName: '<id>',
         description: 'The team to prune (required with teams)',
       },
-      'dry-run': { type: 'boolean', description: 'Count what would be cleared; change nothing' },
     },
     examples: [
       'node strut workflows:prune --days=90',
@@ -102,7 +105,7 @@ export function pruneCommand(options: PruneCommandOptions): AnyCommand {
         return { exitCode: EXIT.USAGE }
       }
       const tenant = typeof ctx.flags.tenant === 'string' ? ctx.flags.tenant : undefined
-      const dryRun = ctx.flags['dry-run'] === true
+      const dryRun = ctx.globals.dryRun === true
       if (options.tenancy()) {
         if (tenant === undefined || !TENANT_ID.test(tenant)) {
           ctx.out.warn('The app has teams: give --tenant=<id> (a lowercase uuid).')

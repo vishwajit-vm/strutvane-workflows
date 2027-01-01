@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Package | `@strutvane/workflows` |
-| Needs | `@strutvane/framework` `^0.5.8 || ^0.6.0 || ^0.7.0` (peer); a queue worker and the scheduler |
+| Needs | `@strutvane/framework` `^0.5.8 || ^0.6.0 || ^0.7.0 || ^0.8.0` (peer); a queue worker and the scheduler |
 | License | MIT © Vishwajit Mall |
 
 ## What you get

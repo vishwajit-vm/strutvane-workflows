@@ -18,6 +18,7 @@ import {
   type AuthUser,
   DatabaseConnectionToken,
   defineConfig,
+  ModelCatalogToken,
   type Policy,
   PolicyRegistryToken,
   ServiceProvider,
@@ -398,6 +399,17 @@ export async function workflowsApp(options: WorkflowsAppOptions = {}): Promise<W
     WorkflowRun: runPolicy,
   }
   class TestProvider extends ServiceProvider {
+    override register(app: Application): void {
+      // Framework 0.6+ binds a model catalog, and the package authorizes a machine's records only
+      // under the class and policy the catalog names (RFC-0041 §4.2). No route serves these test
+      // tables, so the app registers its machine models, as the catalog's docs say an app does
+      // (Gadget too, so the invalid-definition tests reach the definition check).
+      // (test/catalog.test.ts swaps the token for one it binds itself: nothing to register then.)
+      if (!app.container.has(ModelCatalogToken)) return
+      const catalog = app.make(ModelCatalogToken)
+      for (const model of [Invoice, Contract, Gadget]) catalog.register(model as never)
+    }
+
     override boot(app: Application): void {
       // The auth package's job in a real app: the actor's tenant becomes the request's tenant.
       app.make(HooksToken).on(
