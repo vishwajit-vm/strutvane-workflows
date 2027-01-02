@@ -93,11 +93,11 @@
     "manifestVersion": 1,
     "id": "workflows",
     "displayName": "Workflows",
-    "description": "State machines, durable workflows and approvals, with history",
+    "description": "State machines with history, durable workflows and approvals",
     "category": "back-office",
     "tags": [
       "workflows",
-      "state machines",
+      "state-machines",
       "approvals"
     ],
     "kind": "package",
