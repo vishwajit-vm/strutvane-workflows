@@ -1,6 +1,6 @@
 {
   "name": "@strutvane/workflows",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "State machines, durable workflows and approvals for Strutvane apps: typed transitions guarded by policies with a history table, step-based runs on the framework queue that survive crashes, and approvals with deadlines and escalation.",
   "keywords": [
     "strutvane",
